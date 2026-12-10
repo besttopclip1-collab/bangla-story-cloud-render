@@ -1,0 +1,114 @@
+name: Render Bangla Story 2D Episode (Node Ultra)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: bangla-story-render
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      slices: ${{ steps.cfg.outputs.slices }}
+      fps: ${{ steps.cfg.outputs.fps }}
+      crf: ${{ steps.cfg.outputs.crf }}
+      preset: ${{ steps.cfg.outputs.preset }}
+      out_name: ${{ steps.cfg.outputs.out_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          python3 -c '
+          import json, os
+          cfg = json.load(open("job_config.json"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("slices=" + json.dumps(cfg["slices"], separators=(",", ":")) + "\n")
+              f.write("fps=" + str(cfg["fps"]) + "\n")
+              f.write("crf=" + str(cfg["crf"]) + "\n")
+              f.write("preset=" + str(cfg["preset"]) + "\n")
+              f.write("out_name=" + cfg["out_name"] + "\n")
+          '
+
+  render_slices:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.slices) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install FFmpeg + playwright-core + Verify Full Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq ffmpeg fonts-noto-core
+          npm install --no-save --silent playwright-core
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "PRE-INSTALLED CHROME: $(google-chrome --version)"
+          else
+            echo "google-chrome not found, installing Playwright chromium..."
+            npx playwright-core install chromium
+            sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a npx playwright-core install-deps chromium
+          fi
+      - name: Prepare & Render Slice ${{ matrix.id }} (CRF ${{ needs.prepare.outputs.crf }} / ${{ needs.prepare.outputs.preset }})
+        run: |
+          python3 prep_slice.py \
+            --pack pack.zip \
+            --chapter "${{ matrix.chapter }}" \
+            --part "${{ matrix.part }}" \
+            --total-parts "${{ matrix.total_parts }}" \
+            --fps "${{ needs.prepare.outputs.fps }}" \
+            --slice-id "${{ matrix.id }}" \
+            --work-dir /tmp/slice_work
+          node render_html_chunk.mjs \
+            --info /tmp/slice_work/slice_info.json \
+            --out "out_slice/${{ matrix.id }}.mp4" \
+            --meta "out_slice/${{ matrix.id }}_meta.json" \
+            --crf "${{ needs.prepare.outputs.crf }}" \
+            --preset "${{ needs.prepare.outputs.preset }}"
+      - name: Upload Slice Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sl-${{ matrix.id }}
+          path: out_slice/*
+          retention-days: 1
+          compression-level: 0
+
+  merge_master:
+    needs: [prepare, render_slices]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get install -y -qq ffmpeg
+      - name: Download All Rendered Slices
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sl-*
+          merge-multiple: true
+          path: rendered_slices
+      - name: Lossless Video Concat + Seamless 320k AAC Master Merge
+        run: |
+          python3 merge_master_gha.py \
+            --pack pack.zip \
+            --config job_config.json \
+            --slices-dir rendered_slices \
+            --out-dir master_out
+      - name: Upload Final 1080p Master MP4 + Benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-video
+          path: master_out/*
+          retention-days: 3
+          compression-level: 0

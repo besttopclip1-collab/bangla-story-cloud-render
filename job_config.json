@@ -1,0 +1,127 @@
+{
+  "project": "ep02_kochu_hyacinth",
+  "title": "কচুরিপানা: যে আগাছা সবাই ফেলে দেয়, বিদেশে সেটাই লাখ টাকার সোনা!",
+  "fps": 60,
+  "crf": 14,
+  "preset": "medium",
+  "out_name": "EP02_Kochu_Hyacinth_Bangla_1080p_60fps_CRF14_Master.mp4",
+  "chapters": [
+    "ch01_hook",
+    "ch02_setup",
+    "ch03_math",
+    "ch04_logic",
+    "ch05_risks",
+    "ch06_climax"
+  ],
+  "slices": [
+    {
+      "id": "ch01_hook_p0",
+      "chapter": "ch01_hook",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch01_hook_p1",
+      "chapter": "ch01_hook",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch01_hook_p2",
+      "chapter": "ch01_hook",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_setup_p0",
+      "chapter": "ch02_setup",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_setup_p1",
+      "chapter": "ch02_setup",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_setup_p2",
+      "chapter": "ch02_setup",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_math_p0",
+      "chapter": "ch03_math",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_math_p1",
+      "chapter": "ch03_math",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_math_p2",
+      "chapter": "ch03_math",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_logic_p0",
+      "chapter": "ch04_logic",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_logic_p1",
+      "chapter": "ch04_logic",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_logic_p2",
+      "chapter": "ch04_logic",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_risks_p0",
+      "chapter": "ch05_risks",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_risks_p1",
+      "chapter": "ch05_risks",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_risks_p2",
+      "chapter": "ch05_risks",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_climax_p0",
+      "chapter": "ch06_climax",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_climax_p1",
+      "chapter": "ch06_climax",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_climax_p2",
+      "chapter": "ch06_climax",
+      "part": 2,
+      "total_parts": 3
+    }
+  ],
+  "pushed_at": "2026-12-10 19:50:56"
+}
