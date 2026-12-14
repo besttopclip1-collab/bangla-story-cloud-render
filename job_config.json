@@ -1,0 +1,132 @@
+{
+  "project": "ep01_antwerp_heist",
+  "title": "কোনো অস্ত্র ছাড়াই ১,০০০ কোটি টাকার হীরা লুট — Antwerp Diamond Heist (Nothi 404 EP01)",
+  "fps": 60,
+  "slice_crf": 16,
+  "slice_preset": "veryfast",
+  "master_crf": 16,
+  "master_preset": "medium",
+  "crf": 16,
+  "preset": "medium",
+  "audio_codec": "flac",
+  "out_name": "CrimeEP01_Antwerp_Diamond_Heist_1080p_60fps_Master.mp4",
+  "chapters": [
+    "ch01_crime",
+    "ch02_clues",
+    "ch03_plan",
+    "ch04_trail",
+    "ch05_interr",
+    "ch06_verdict"
+  ],
+  "slices": [
+    {
+      "id": "ch01_crime_p0",
+      "chapter": "ch01_crime",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch01_crime_p1",
+      "chapter": "ch01_crime",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch01_crime_p2",
+      "chapter": "ch01_crime",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_clues_p0",
+      "chapter": "ch02_clues",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_clues_p1",
+      "chapter": "ch02_clues",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch02_clues_p2",
+      "chapter": "ch02_clues",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_plan_p0",
+      "chapter": "ch03_plan",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_plan_p1",
+      "chapter": "ch03_plan",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch03_plan_p2",
+      "chapter": "ch03_plan",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_trail_p0",
+      "chapter": "ch04_trail",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_trail_p1",
+      "chapter": "ch04_trail",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch04_trail_p2",
+      "chapter": "ch04_trail",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_interr_p0",
+      "chapter": "ch05_interr",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_interr_p1",
+      "chapter": "ch05_interr",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch05_interr_p2",
+      "chapter": "ch05_interr",
+      "part": 2,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_verdict_p0",
+      "chapter": "ch06_verdict",
+      "part": 0,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_verdict_p1",
+      "chapter": "ch06_verdict",
+      "part": 1,
+      "total_parts": 3
+    },
+    {
+      "id": "ch06_verdict_p2",
+      "chapter": "ch06_verdict",
+      "part": 2,
+      "total_parts": 3
+    }
+  ],
+  "pushed_at": "2026-12-14 21:12:36"
+}
